@@ -1,6 +1,11 @@
 import fs from "node:fs";
 import vdfparser from "vdf-parser";
-import { cleanupArray, getAllChatWheelFiles } from "./util.ts";
+import {
+  cleanupArray,
+  getAllChatWheelFiles,
+  resolveSpecialBonusPlaceholders,
+  type SpecialBonusLookup,
+} from "./util.ts";
 
 const extraStrings = {
   DOTA_ABILITY_BEHAVIOR_NONE: "None",
@@ -123,6 +128,8 @@ const idsUrl =
   "https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota/scripts/npc/npc_ability_ids.txt";
 const heroesUrl =
   "https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota/scripts/npc/npc_heroes.txt";
+const heroesDirUrl =
+  "https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota/scripts/npc/heroes/";
 const abilitiesLoc =
   "https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota/resource/localization/abilities_english.txt";
 const abilitiesLocRussian =
@@ -136,18 +143,17 @@ const localizationUrl =
 
 let aghsAbilityValues = {};
 const heroDataUrls: string[] = [];
-const heroDataIndex: string[] = [];
-const heroDataUrlsRussian: string[] = [];
-const abilitiesUrls = [abilitiesLoc, npcAbilitiesUrl];
-const abilitiesUrlsRussian = [abilitiesLocRussian, npcAbilitiesUrl];
 
 start();
 async function start() {
-  const resp = await fetch(heroesUrl);
-  const heroesVdf = parseJsonOrVdf(await resp.text(), heroesUrl);
-  let ids = Object.keys(heroesVdf.DOTAHeroes)
-    .filter((name) => !badNames.has(name))
-    .map((key) => heroesVdf.DOTAHeroes[key].HeroID)
+  // Hero data (and each hero's abilities) lives in per-hero files, fetched once
+  // here and shared by every source transform below.
+  const heroesVdf = await fetchHeroes();
+  const heroNames = Object.keys(heroesVdf.DOTAHeroes).filter(
+    (name) => !badNames.has(name),
+  );
+  const ids = heroNames
+    .map((name) => heroesVdf.DOTAHeroes[name].HeroID)
     .sort((a, b) => Number(a) - Number(b));
   ids.forEach((key) => {
     heroDataUrls.push(
@@ -157,22 +163,11 @@ async function start() {
       "http://www.dota2.com/datafeed/herodata?language=russian&hero_id=" + key,
     );
   });
-  let names = Object.keys(heroesVdf.DOTAHeroes).filter(
-    (name) => !badNames.has(name),
-  );
-  names.forEach((name) => {
-    // The hero abilities were moved to individual hero files, e.g. https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota/scripts/npc/heroes/npc_dota_hero_abaddon.txt
-    abilitiesUrls.push(
-      "https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota/scripts/npc/heroes/" +
-        name +
-        ".txt",
-    );
-    heroDataIndex.push(name);
-    abilitiesUrlsRussian.push(
-      "https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota/scripts/npc/heroes/" +
-        name +
-        ".txt",
-    );
+  // hero name => its DOTAAbilities-like block of ability scripts
+  const heroAbilityScripts: Record<string, any> = {};
+  heroNames.forEach((name) => {
+    heroAbilityScripts[name] =
+      heroesVdf.DOTAHeroes[name].AbilityDefinitions ?? {};
   });
 
   const sources = [
@@ -445,16 +440,15 @@ async function start() {
     },
     {
       key: "abilities",
-      url: abilitiesUrls,
+      url: [abilitiesLoc, npcAbilitiesUrl],
       transform: (respObj: any) => {
         const strings = respObj[0].lang.Tokens;
-        let scripts = respObj[1].DOTAAbilities;
-        // Merge into scripts all the hero abilities (the rest of the array)
-        for (let i = 2; i < respObj.length; i++) {
-          // console.log(respObj[i]);
-          const heroAbs = respObj[i].DOTAAbilities;
-          scripts = { ...scripts, ...heroAbs };
-        }
+        // Merge into the generic scripts all the hero abilities
+        const scripts = Object.assign(
+          {},
+          respObj[1].DOTAAbilities,
+          ...Object.values(heroAbilityScripts),
+        );
         let abilities = {};
 
         Object.keys(scripts)
@@ -651,6 +645,21 @@ async function start() {
               aghsAbilityValues[key] = aghsObj;
             }
           });
+        // Some current talents are referenced by npc_heroes.txt but don't have
+        // their own DOTAAbilities block in the corresponding hero file. Add
+        // localized entries for those talents without pulling in unreferenced
+        // legacy talent strings.
+        getReferencedHeroTalents(heroesVdf.DOTAHeroes).forEach((talent) => {
+          if (abilities[talent]) {
+            return;
+          }
+          const dname =
+            strings[`DOTA_Tooltip_ability_${talent}`] ??
+            strings[`DOTA_Tooltip_Ability_${talent}`];
+          if (dname) {
+            abilities[talent] = { dname };
+          }
+        });
         // Some unique talents don't show up in each hero data file
         // e.g. special_bonus_unique_axe_8
         // Do a pass through the strings and if any are missing, add them with just basic description
@@ -667,6 +676,7 @@ async function start() {
             }
           }
         });
+        resolveSpecialBonusPlaceholders(abilities, specialBonusLookup);
         return abilities;
       },
     },
@@ -876,17 +886,14 @@ async function start() {
     },
     {
       key: "heroes",
-      url: [localizationUrl, heroesUrl],
+      url: localizationUrl,
       transform: (respObj: any) => {
         let heroes: any = [];
-        let keys = Object.keys(respObj[1].DOTAHeroes).filter(
-          (name) => !badNames.has(name),
-        );
-        keys.forEach((name) => {
-          let h: any = formatVpkHero(name, respObj[1]);
+        heroNames.forEach((name) => {
+          let h: any = formatVpkHero(name, heroesVdf);
           h.localized_name =
-            respObj[1].DOTAHeroes[name].workshop_guide_name ??
-            respObj[0].lang.Tokens[name + ":n"];
+            heroesVdf.DOTAHeroes[name].workshop_guide_name ??
+            respObj.lang.Tokens[name + ":n"];
           heroes.push(h);
         });
         heroes = heroes.sort((a, b) => a.id - b.id);
@@ -900,21 +907,15 @@ async function start() {
     },
     {
       key: "hero_lore",
-      url: [
-        "https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota/resource/localization/hero_lore_english.txt",
-        heroesUrl,
-      ],
+      url: "https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota/resource/localization/hero_lore_english.txt",
       transform: (respObj: any) => {
-        let keys = Object.keys(respObj[1].DOTAHeroes).filter(
-          (name) => !badNames.has(name),
-        );
         let sortedHeroes: { name: string; id: number }[] = [];
-        keys.forEach((name) => {
-          const hero = respObj[1].DOTAHeroes[name];
+        heroNames.forEach((name) => {
+          const hero = heroesVdf.DOTAHeroes[name];
           sortedHeroes.push({ name, id: hero.HeroID });
         });
         sortedHeroes = sortedHeroes.sort((a, b) => a.id - b.id);
-        const lore = respObj[0].lang.Tokens;
+        const lore = respObj.lang.Tokens;
         const heroLore = {};
         sortedHeroes.forEach((hero) => {
           const heroKey = hero.name.replace("npc_dota_hero_", "");
@@ -932,22 +933,16 @@ async function start() {
     },
     {
       key: "hero_abilities",
-      url: [heroesUrl, ...abilitiesUrls],
+      url: abilitiesLoc,
       transform: (respObj: any) => {
-        const [heroObj, abilityLoc, _, ...heroAbils] = respObj;
-
-        const strings = abilityLoc.lang.Tokens;
+        const strings = respObj.lang.Tokens;
         // Fix places where valve doesn't care about correct case
         Object.keys(strings).forEach((key) => {
           strings[key.toLowerCase()] = strings[key];
         });
 
-        let scripts = {};
-        for (let i = 0; i < heroAbils.length; i++) {
-          scripts[heroDataIndex[i]] = heroAbils[i].DOTAAbilities;
-        }
-
-        let heroes = heroObj.DOTAHeroes;
+        const scripts = heroAbilityScripts;
+        let heroes = heroesVdf.DOTAHeroes;
         const heroAbilities = {};
         Object.keys(heroes).forEach(function (heroKey) {
           if (
@@ -1046,6 +1041,125 @@ async function start() {
                 gradient_id: Number(value.GradientID),
                 title,
                 description: removeHTML(description),
+                abilities: abilities.length > 0 ? abilities : undefined,
+              });
+            },
+          );
+        });
+
+        return heroAbilities;
+      },
+    },
+    {
+      key: "hero_abilities_russian",
+      url: [heroesUrl, ...abilitiesUrlsRussian],
+      transform: (respObj: any) => {
+        const strings = respObj.lang.Tokens;
+        // Fix places where valve doesn't care about correct case
+        Object.keys(strings).forEach((key) => {
+          strings[key.toLowerCase()] = strings[key];
+        });
+
+        const scripts = heroAbilityScripts;
+        let heroes = heroesVdf.DOTAHeroes;
+        const heroAbilities = {};
+        Object.keys(heroes).forEach(function (heroKey) {
+          if (
+            heroKey != "Version" &&
+            heroKey != "npc_dota_hero_base" &&
+            heroKey != "npc_dota_hero_target_dummy"
+          ) {
+            const newHero = {
+              abilities: [] as any[],
+              talents: [] as any[],
+              facets: [],
+            };
+            let talentCounter = 2;
+            Object.keys(heroes[heroKey]).forEach(function (key) {
+              let talentIndexStart =
+                heroes[heroKey]["AbilityTalentStart"] != undefined
+                  ? heroes[heroKey]["AbilityTalentStart"]
+                  : 10;
+              let abilityRegexMatch = key.match(/Ability([0-9]+)/);
+              if (abilityRegexMatch && heroes[heroKey][key] != "") {
+                let abilityNum = parseInt(abilityRegexMatch[1]);
+                if (abilityNum < talentIndexStart) {
+                  newHero["abilities"].push(heroes[heroKey][key]);
+                } else {
+                  // -8 not -10 because going from 0-based index -> 1 and flooring divison result
+                  newHero["talents"].push({
+                    name: heroes[heroKey][key],
+                    level: Math.floor(talentCounter / 2),
+                  });
+                  talentCounter++;
+                }
+              }
+            });
+            heroAbilities[heroKey] = newHero;
+          }
+
+          Object.entries(heroes[heroKey].Facets ?? []).forEach(
+            ([key, value]: [string, any], i) => {
+              const abilities = Object.values(value.Abilities || {}).map(
+                (a: any) => a.AbilityName,
+              );
+              const [ability] = abilities;
+              const title =
+                strings[`dota_tooltip_facet_${key}`] ||
+                strings[`dota_tooltip_ability_${ability}`] ||
+                "";
+              let description =
+                strings[`dota_tooltip_facet_${key}_description`] ||
+                strings[`dota_tooltip_ability_${ability}_description`] ||
+                "";
+
+              if (description.includes("{s:facet_ability_name}")) {
+                description = description.replace(
+                  "{s:facet_ability_name}",
+                  title,
+                );
+              }
+
+              const allAttribs: any[] = [];
+              Object.values(scripts[heroKey]).forEach((ability) => {
+                const specialAttribs = getSpecialAttrs(ability) || [];
+                allAttribs.push(...specialAttribs);
+              });
+
+              if (abilities.length > 0) {
+                description = replaceSpecialAttribs(
+                  description,
+                  getSpecialAttrs(scripts[heroKey][ability]) || [],
+                  false,
+                  scripts[heroKey][ability],
+                  ability,
+                );
+              }
+
+              const matches = description.matchAll(/{s:bonus_(\w+)}/g);
+              for (let [, bonusKey] of matches) {
+                const obj =
+                  allAttribs.find((obj) => bonusKey in obj)?.[bonusKey] ?? {};
+                const facetKey = Object.keys(obj).find(
+                  (k) => k.startsWith("special_bonus_facet") && k.includes(key),
+                );
+                if (facetKey) {
+                  description = description.replace(
+                    `{s:bonus_${bonusKey}}`,
+                    removeSigns(obj[facetKey]),
+                  );
+                }
+              }
+
+              heroAbilities[heroKey].facets.push({
+                id: i,
+                name: key,
+                deprecated: value.Deprecated,
+                icon: value.Icon?.toLowerCase(),
+                color: value.Color,
+                gradient_id: Number(value.GradientID),
+                title,
+                description,
                 abilities: abilities.length > 0 ? abilities : undefined,
               });
             },
@@ -1522,13 +1636,7 @@ async function start() {
     // Make all urls into array
     const arr = Array.isArray(url) ? url : [url];
     // console.log(arr);
-    const resps = await Promise.all(
-      arr.map(async (url) => {
-        console.log(url);
-        const resp = await fetch(url);
-        return parseJsonOrVdf(await resp.text(), url);
-      }),
-    );
+    const resps = await Promise.all(arr.map(fetchAndParse));
     let final: any = resps;
     if (s.transform) {
       final = s.transform(resps.length === 1 ? resps[0] : resps);
@@ -1561,6 +1669,40 @@ async function start() {
   fs.writeFileSync("./index.js", code);
   fs.writeFileSync("./index.ts", code);
   process.exit(0);
+}
+
+async function fetchAndParse(url: string) {
+  console.log(url);
+  const resp = await fetch(url);
+  return parseJsonOrVdf(await resp.text(), url);
+}
+
+// npc_heroes.txt no longer holds the hero data itself, it only #base-includes
+// one file per hero from scripts/npc/heroes/, e.g.
+// https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota/scripts/npc/heroes/npc_dota_hero_abaddon.txt
+// Each of those files has a DOTAHeroes block with the hero and its abilities
+// (under AbilityDefinitions). Merge them all back into a single DOTAHeroes.
+async function fetchHeroes() {
+  console.log(heroesUrl);
+  const resp = await fetch(heroesUrl);
+  const text = await resp.text();
+  const baseRegex = /^#base\s+"heroes\/([^"]+)"/gm;
+  const heroFiles = [...text.matchAll(baseRegex)].map((m) => m[1]);
+  if (heroFiles.length === 0) {
+    throw new Error(`No #base hero includes found in ${heroesUrl}`);
+  }
+  // The parser can't handle #base directives, strip them and keep the rest
+  // (e.g. Version) as the starting point
+  const heroesVdf = parseJsonOrVdf(text.replace(baseRegex, ""), heroesUrl);
+  heroesVdf.DOTAHeroes ??= {};
+  const heroVdfs = await Promise.all(
+    heroFiles.map((file) => fetchAndParse(heroesDirUrl + file)),
+  );
+  // Same order as the #base includes, which is the in-game hero order
+  heroVdfs.forEach((vdf) => {
+    Object.assign(heroesVdf.DOTAHeroes, vdf.DOTAHeroes);
+  });
+  return heroesVdf;
 }
 
 function isObj(obj: any) {
@@ -1808,7 +1950,26 @@ function removeSigns(template: string) {
     .replace("=", "");
 }
 
-let specialBonusLookup = {};
+function getReferencedHeroTalents(heroes: Record<string, any>) {
+  const talents = new Set<string>();
+  Object.values(heroes).forEach((hero) => {
+    const talentStart = Number(hero.AbilityTalentStart ?? 10);
+    Object.entries(hero).forEach(([key, value]) => {
+      const match = key.match(/^Ability(\d+)$/);
+      if (
+        match &&
+        Number(match[1]) >= talentStart &&
+        typeof value === "string" &&
+        value.startsWith("special_bonus")
+      ) {
+        talents.add(value);
+      }
+    });
+  });
+  return talents;
+}
+
+let specialBonusLookup: SpecialBonusLookup = {};
 
 function replaceSValues(template: string, attribs: any[], key: string) {
   let values = specialBonusLookup[key] ?? {};
@@ -1847,11 +2008,7 @@ function replaceSValues(template: string, attribs: any[], key: string) {
             }
 
             // Clean up the value by removing signs
-            specialBonusVal = specialBonusVal
-              .replace("+", "")
-              .replace("-", "")
-              .replace("x", "")
-              .replace("%", "");
+            specialBonusVal = removeSigns(specialBonusVal).replace("%", "");
 
             if (specialBonusKey in specialBonusLookup) {
               specialBonusLookup[specialBonusKey][bonusKey] = specialBonusVal;

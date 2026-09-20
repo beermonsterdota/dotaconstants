@@ -4732,6 +4732,17 @@
     "message": "Pináculo!",
     "sound_ext": "mp3"
   },
+<<<<<<< HEAD
+=======
+  "829": {
+    "id": 829,
+    "name": "Community_TI15_ns_art_3",
+    "all_chat": true,
+    "label": "Agora sou eu e você, meu gostoso!",
+    "message": "Agora sou eu e você, meu gostoso!",
+    "sound_ext": "mp3"
+  },
+>>>>>>> upstream/master
   "830": {
     "id": 830,
     "name": "Community_TI15_wxc_1",
@@ -4755,6 +4766,7 @@
     "label": "Geng, geng, geng, geng… Kami naman!",
     "message": "Geng, geng, geng, geng… Kami naman!",
     "sound_ext": "mp3"
+<<<<<<< HEAD
   },
   "1001": {
     "id": 1001,
@@ -44990,5 +45002,7 @@
     "message": "Does a bear shit in the woods?  He would if he saw me coming.",
     "badge_tier": "GrandmasterTier",
     "sound_ext": "aac"
+=======
+>>>>>>> upstream/master
   }
 }
