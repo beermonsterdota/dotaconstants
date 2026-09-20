@@ -4732,8 +4732,6 @@
     "message": "Pináculo!",
     "sound_ext": "mp3"
   },
-<<<<<<< HEAD
-=======
   "829": {
     "id": 829,
     "name": "Community_TI15_ns_art_3",
@@ -4742,7 +4740,6 @@
     "message": "Agora sou eu e você, meu gostoso!",
     "sound_ext": "mp3"
   },
->>>>>>> upstream/master
   "830": {
     "id": 830,
     "name": "Community_TI15_wxc_1",
@@ -4766,7 +4763,6 @@
     "label": "Geng, geng, geng, geng… Kami naman!",
     "message": "Geng, geng, geng, geng… Kami naman!",
     "sound_ext": "mp3"
-<<<<<<< HEAD
   },
   "1001": {
     "id": 1001,
@@ -43320,8 +43316,8 @@
     "id": 401879,
     "name": "talent_13_176565294_voice_1",
     "all_chat": true,
-    "label": "La rugatimba",
-    "message": "La rugatimba",
+    "label": "La rica timba",
+    "message": "La rica timba",
     "sound_ext": "aac"
   },
   "401880": {
@@ -43992,8 +43988,8 @@
     "id": 401963,
     "name": "talent_13_193079821_voice_2",
     "all_chat": true,
-    "label": "Mmm, pero que gozo",
-    "message": "Mmm, pero que gozo",
+    "label": "Mmm, ¡pero qué gosu!",
+    "message": "Mmm, ¡pero qué gosu!",
     "sound_ext": "aac"
   },
   "401964": {
@@ -44888,8 +44884,8 @@
     "id": 402075,
     "name": "talent_13_125455301_voice_1",
     "all_chat": true,
-    "label": "Sorry for that match",
-    "message": "Sorry for that match",
+    "label": "Sorry for that much",
+    "message": "Sorry for that much",
     "sound_ext": "aac"
   },
   "402076": {
@@ -44922,6 +44918,102 @@
     "all_chat": true,
     "label": "Jugada revisada",
     "message": "Jugada revisada. Esa jugada es legal",
+    "sound_ext": "aac"
+  },
+  "402080": {
+    "id": 402080,
+    "name": "talent_13_107803494_voice_1",
+    "all_chat": true,
+    "label": "别抓我，我想回家",
+    "message": "别抓我，我想回家",
+    "sound_ext": "aac"
+  },
+  "402081": {
+    "id": 402081,
+    "name": "talent_13_107803494_voice_2",
+    "all_chat": true,
+    "label": "啧，你来干嘛呀",
+    "message": "啧，你来干嘛呀",
+    "sound_ext": "aac"
+  },
+  "402082": {
+    "id": 402082,
+    "name": "talent_13_343774159_voice_2",
+    "all_chat": true,
+    "label": "Muchas gracias, afición",
+    "message": "Muchas gracias, afición. Esto es para vosotros. ¡Síii!",
+    "sound_ext": "aac"
+  },
+  "402083": {
+    "id": 402083,
+    "name": "talent_13_256125365_voice_1",
+    "all_chat": true,
+    "label": "Give me your money!",
+    "message": "Give me your money!",
+    "sound_ext": "aac"
+  },
+  "402084": {
+    "id": 402084,
+    "name": "talent_13_256125365_voice_2",
+    "all_chat": true,
+    "label": "55 Tangoes!",
+    "message": "55 Tangoes, 55 Healing Salves, 55 Sentries, 55 Mangoes!",
+    "sound_ext": "aac"
+  },
+  "402085": {
+    "id": 402085,
+    "name": "talent_13_101054160_voice_1",
+    "all_chat": true,
+    "label": "Se quebraron tus deditos",
+    "message": "Ay, se quebraron tus deditos",
+    "sound_ext": "aac"
+  },
+  "402086": {
+    "id": 402086,
+    "name": "talent_13_101054160_voice_2",
+    "all_chat": true,
+    "label": "¡Asustado te veo!",
+    "message": "¡Asustado te veo!",
+    "sound_ext": "aac"
+  },
+  "402087": {
+    "id": 402087,
+    "name": "talent_13_125455301_voice_2",
+    "all_chat": true,
+    "label": "Déjenme cocinar",
+    "message": "Déjenme cocinar. Yo soy el chef",
+    "sound_ext": "aac"
+  },
+  "402088": {
+    "id": 402088,
+    "name": "talent_13_90137663_voice_1",
+    "all_chat": true,
+    "label": "有味有味有味！",
+    "message": "有味有味有味！",
+    "sound_ext": "aac"
+  },
+  "402089": {
+    "id": 402089,
+    "name": "talent_13_90137663_voice_2",
+    "all_chat": true,
+    "label": "哎哟喂，吃力呀",
+    "message": "哎哟喂，吃力呀",
+    "sound_ext": "aac"
+  },
+  "402090": {
+    "id": 402090,
+    "name": "talent_13_98887913_voice_1",
+    "all_chat": true,
+    "label": "每一把都当最后一把，然后就也不要怕输",
+    "message": "每一把都当最后一把，然后就也不要怕输",
+    "sound_ext": "aac"
+  },
+  "402091": {
+    "id": 402091,
+    "name": "talent_13_98887913_voice_2",
+    "all_chat": true,
+    "label": "加油加油加油！出门小心点",
+    "message": "加油加油加油！出门小心点，出门小心点",
     "sound_ext": "aac"
   },
   "1450001": {
@@ -45002,7 +45094,5 @@
     "message": "Does a bear shit in the woods?  He would if he saw me coming.",
     "badge_tier": "GrandmasterTier",
     "sound_ext": "aac"
-=======
->>>>>>> upstream/master
   }
 }

@@ -945,11 +945,7 @@
     "base_attack_max": 29,
     "base_str": 20,
     "base_agi": 21,
-<<<<<<< HEAD
-    "base_int": 30,
-=======
     "base_int": 28,
->>>>>>> upstream/master
     "str_gain": 2.4,
     "agi_gain": 2.4,
     "int_gain": 4,
@@ -3772,13 +3768,8 @@
     "base_mana_regen": 0,
     "base_armor": -2,
     "base_mr": 25,
-<<<<<<< HEAD
-    "base_attack_min": 36,
-    "base_attack_max": 38,
-=======
     "base_attack_min": 34,
     "base_attack_max": 36,
->>>>>>> upstream/master
     "base_str": 28,
     "base_agi": 15,
     "base_int": 15,
@@ -4176,11 +4167,7 @@
     "base_attack_min": 30,
     "base_attack_max": 34,
     "base_str": 21,
-<<<<<<< HEAD
-    "base_agi": 22,
-=======
     "base_agi": 21,
->>>>>>> upstream/master
     "base_int": 20,
     "str_gain": 2.5,
     "agi_gain": 3.2,
@@ -4661,11 +4648,7 @@
     "base_mr": 25,
     "base_attack_min": 25,
     "base_attack_max": 32,
-<<<<<<< HEAD
-    "base_str": 17,
-=======
     "base_str": 16,
->>>>>>> upstream/master
     "base_agi": 22,
     "base_int": 21,
     "str_gain": 2,

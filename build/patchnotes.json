@@ -66133,11 +66133,7 @@
       ],
       "ancient_apparition": {
         "ancient_apparition_ice_blast": [
-<<<<<<< HEAD
-          "Cooldown decreased from 60/50/40s to 50/45/40 s"
-=======
           "Cooldown decreased from 60/50/40s to 50/45/40s"
->>>>>>> upstream/master
         ]
       },
       "axe": {
@@ -66386,12 +66382,8 @@
       },
       "pugna": {
         "general": [
-<<<<<<< HEAD
-          "Base Intelligence increased from 26 to 27"
-=======
           "Base Intelligence increased from 26 to 27",
           "Damage at level 1 increased from 47-54 to 48-55"
->>>>>>> upstream/master
         ]
       },
       "queenofpain": {
@@ -66529,8 +66521,6 @@
         ]
       }
     }
-<<<<<<< HEAD
-=======
   },
   "7_41f": {
     "general": [],
@@ -66873,6 +66863,5 @@
         ]
       }
     }
->>>>>>> upstream/master
   }
 }

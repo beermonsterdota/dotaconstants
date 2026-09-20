@@ -143,6 +143,7 @@ const localizationUrl =
 
 let aghsAbilityValues = {};
 const heroDataUrls: string[] = [];
+const heroDataUrlsRussian: string[] = [];
 
 start();
 async function start() {
@@ -1052,7 +1053,7 @@ async function start() {
     },
     {
       key: "hero_abilities_russian",
-      url: [heroesUrl, ...abilitiesUrlsRussian],
+      url: abilitiesLocRussian,
       transform: (respObj: any) => {
         const strings = respObj.lang.Tokens;
         // Fix places where valve doesn't care about correct case
@@ -1062,131 +1063,6 @@ async function start() {
 
         const scripts = heroAbilityScripts;
         let heroes = heroesVdf.DOTAHeroes;
-        const heroAbilities = {};
-        Object.keys(heroes).forEach(function (heroKey) {
-          if (
-            heroKey != "Version" &&
-            heroKey != "npc_dota_hero_base" &&
-            heroKey != "npc_dota_hero_target_dummy"
-          ) {
-            const newHero = {
-              abilities: [] as any[],
-              talents: [] as any[],
-              facets: [],
-            };
-            let talentCounter = 2;
-            Object.keys(heroes[heroKey]).forEach(function (key) {
-              let talentIndexStart =
-                heroes[heroKey]["AbilityTalentStart"] != undefined
-                  ? heroes[heroKey]["AbilityTalentStart"]
-                  : 10;
-              let abilityRegexMatch = key.match(/Ability([0-9]+)/);
-              if (abilityRegexMatch && heroes[heroKey][key] != "") {
-                let abilityNum = parseInt(abilityRegexMatch[1]);
-                if (abilityNum < talentIndexStart) {
-                  newHero["abilities"].push(heroes[heroKey][key]);
-                } else {
-                  // -8 not -10 because going from 0-based index -> 1 and flooring divison result
-                  newHero["talents"].push({
-                    name: heroes[heroKey][key],
-                    level: Math.floor(talentCounter / 2),
-                  });
-                  talentCounter++;
-                }
-              }
-            });
-            heroAbilities[heroKey] = newHero;
-          }
-
-          Object.entries(heroes[heroKey].Facets ?? []).forEach(
-            ([key, value]: [string, any], i) => {
-              const abilities = Object.values(value.Abilities || {}).map(
-                (a: any) => a.AbilityName,
-              );
-              const [ability] = abilities;
-              const title =
-                strings[`dota_tooltip_facet_${key}`] ||
-                strings[`dota_tooltip_ability_${ability}`] ||
-                "";
-              let description =
-                strings[`dota_tooltip_facet_${key}_description`] ||
-                strings[`dota_tooltip_ability_${ability}_description`] ||
-                "";
-
-              if (description.includes("{s:facet_ability_name}")) {
-                description = description.replace(
-                  "{s:facet_ability_name}",
-                  title,
-                );
-              }
-
-              const allAttribs: any[] = [];
-              Object.values(scripts[heroKey]).forEach((ability) => {
-                const specialAttribs = getSpecialAttrs(ability) || [];
-                allAttribs.push(...specialAttribs);
-              });
-
-              if (abilities.length > 0) {
-                description = replaceSpecialAttribs(
-                  description,
-                  getSpecialAttrs(scripts[heroKey][ability]) || [],
-                  false,
-                  scripts[heroKey][ability],
-                  ability,
-                );
-              }
-
-              const matches = description.matchAll(/{s:bonus_(\w+)}/g);
-              for (let [, bonusKey] of matches) {
-                const obj =
-                  allAttribs.find((obj) => bonusKey in obj)?.[bonusKey] ?? {};
-                const facetKey = Object.keys(obj).find(
-                  (k) => k.startsWith("special_bonus_facet") && k.includes(key),
-                );
-                if (facetKey) {
-                  description = description.replace(
-                    `{s:bonus_${bonusKey}}`,
-                    removeSigns(obj[facetKey]),
-                  );
-                }
-              }
-
-              heroAbilities[heroKey].facets.push({
-                id: i,
-                name: key,
-                deprecated: value.Deprecated,
-                icon: value.Icon?.toLowerCase(),
-                color: value.Color,
-                gradient_id: Number(value.GradientID),
-                title,
-                description,
-                abilities: abilities.length > 0 ? abilities : undefined,
-              });
-            },
-          );
-        });
-
-        return heroAbilities;
-      },
-    },
-    {
-      key: "hero_abilities_russian",
-      url: [heroesUrl, ...abilitiesUrlsRussian],
-      transform: (respObj: any) => {
-        const [heroObj, abilityLoc, _, ...heroAbils] = respObj;
-
-        const strings = abilityLoc.lang.Tokens;
-        // Fix places where valve doesn't care about correct case
-        Object.keys(strings).forEach((key) => {
-          strings[key.toLowerCase()] = strings[key];
-        });
-
-        let scripts = {};
-        for (let i = 0; i < heroAbils.length; i++) {
-          scripts[heroDataIndex[i]] = heroAbils[i].DOTAAbilities;
-        }
-
-        let heroes = heroObj.DOTAHeroes;
         const heroAbilities = {};
         Object.keys(heroes).forEach(function (heroKey) {
           if (
