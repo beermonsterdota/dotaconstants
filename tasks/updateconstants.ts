@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import vdfparser from "vdf-parser";
+import { generateTypes } from "./generateTypes.ts";
 import {
   cleanupArray,
   getAllChatWheelFiles,
@@ -1544,6 +1545,7 @@ async function start() {
   const code = lines.join("\n");
   fs.writeFileSync("./index.js", code);
   fs.writeFileSync("./index.ts", code);
+  generateTypes();
   process.exit(0);
 }
 

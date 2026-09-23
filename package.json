@@ -1,12 +1,19 @@
 {
   "name": "@beermonster/dotaconstants",
-  "version": "10.8.3",
+  "version": "10.8.4",
   "description": "Constant data for Dota 2 applications",
-  "exports": "./index.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "types": "./index.d.ts",
   "scripts": {
     "patch": "node tasks/newpatch.ts",
     "prettier": "npx prettier --write tasks",
     "build": "node tasks/updateconstants.ts",
+    "types": "node tasks/generateTypes.ts",
     "test": "node --test"
   },
   "devDependencies": {
