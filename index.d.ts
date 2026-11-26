@@ -36,6 +36,8 @@ export declare const abilities: {
   filler_ability: AbilitiesEntry
   ability_xp_fountain: AbilitiesEntry
   ability_launchpad: AbilitiesEntry
+  ability_stone_of_recall: AbilitiesEntry
+  stone_of_recall_teleport: AbilitiesEntry
   necronomicon_warrior_last_will: AbilitiesEntry
   necronomicon_warrior_sight: AbilitiesEntry
   necronomicon_warrior_mana_burn: AbilitiesEntry
@@ -81,6 +83,7 @@ export declare const abilities: {
   mud_golem_rock_destroy: AbilitiesEntry
   warpine_raider_seed_shot: AbilitiesEntry
   mud_golem_hurl_boulder: AbilitiesEntry
+  mud_golem_hurl_big_boulder: AbilitiesEntry
   giant_wolf_critical_strike: AbilitiesEntry
   alpha_wolf_critical_strike: AbilitiesEntry
   alpha_wolf_command_aura: AbilitiesEntry
@@ -88,10 +91,15 @@ export declare const abilities: {
   centaur_khan_endurance_aura: AbilitiesEntry
   centaur_khan_war_stomp: AbilitiesEntry
   ice_shaman_incendiary_bomb: AbilitiesEntry
+  radigull_eggstremism: AbilitiesEntry
   ancient_rock_golem_weakening_aura: AbilitiesEntry
+  eimermole_miners_aura: AbilitiesEntry
+  eimermole_miners_slam: AbilitiesEntry
+  odobenus_blight: AbilitiesEntry
   black_drake_magic_amplification_aura: AbilitiesEntry
   tornado_tempest: AbilitiesEntry
   neutral_upgrade: AbilitiesEntry
+  neutral_gold_upgrade_ability: AbilitiesEntry
   ability_scout_bonuses: AbilitiesEntry
   miniboss_unyielding_shield: AbilitiesEntry
   miniboss_reflect: AbilitiesEntry
@@ -137,6 +145,8 @@ export declare const abilities: {
   blue_dragonspawn_overseer_devotion_aura: AbilitiesEntry
   big_thunder_lizard_slam: AbilitiesEntry
   big_thunder_lizard_frenzy: AbilitiesEntry
+  ogre_seal_flop: AbilitiesEntry
+  ogre_seal_pup_disapproval_aura: AbilitiesEntry
   forest_troll_high_priest_mana_aura: AbilitiesEntry
   forest_troll_high_priest_heal_amp_aura: AbilitiesEntry
   frogmen_riverborn_aura: AbilitiesEntry
@@ -306,6 +316,7 @@ export declare const abilities: {
   special_bonus_spell_immunity: AbilitiesEntry
   special_bonus_hp_regen_3: AbilitiesEntry
   special_bonus_hp_regen_4: AbilitiesEntry
+  special_bonus_hp_regen_4_5: AbilitiesEntry
   special_bonus_hp_regen_5: AbilitiesEntry
   special_bonus_hp_regen_6: AbilitiesEntry
   special_bonus_hp_regen_7: AbilitiesEntry
@@ -1000,6 +1011,8 @@ export declare const abilities: {
   beastmaster_wild_axes: AbilitiesEntry
   beastmaster_call_of_the_wild: AbilitiesEntry
   beastmaster_summon_razorback: AbilitiesEntry
+  beastmaster_summon_thunderhide: AbilitiesEntry
+  beastmaster_thunderhide_drum: AbilitiesEntry
   beastmaster_hawk_dive: AbilitiesEntry
   beastmaster_hawk_perch: AbilitiesEntry
   beastmaster_summon_raptor: AbilitiesEntry
@@ -1102,6 +1115,7 @@ export declare const abilities: {
   dazzle_good_juju: AbilitiesEntry
   dazzle_nothl_projection: AbilitiesEntry
   dazzle_nothl_projection_end: AbilitiesEntry
+  dazzle_through_the_realm: AbilitiesEntry
   dazzle_innate_weave: AbilitiesEntry
   dazzle_nothl_boon: AbilitiesEntry
   special_bonus_unique_dazzle_1: AbilitiesEntry
@@ -1111,6 +1125,10 @@ export declare const abilities: {
   special_bonus_unique_dazzle_5: AbilitiesEntry
   special_bonus_unique_dazzle_poison_touch_attack_range_bonus: AbilitiesEntry
   special_bonus_unique_dazzle_shallow_grave_cooldown: AbilitiesEntry
+  special_bonus_unique_dazzle_shadow_wave_cast_range: AbilitiesEntry
+  special_bonus_unique_dazzle_shallow_grave_duration: AbilitiesEntry
+  special_bonus_unique_dazzle_poison_touch_undispellable: AbilitiesEntry
+  special_bonus_unique_dazzle_nothl_projection_cooldown: AbilitiesEntry
   rattletrap_jetpack: AbilitiesEntry
   rattletrap_jetpack_toggle: AbilitiesEntry
   rattletrap_overclocking: AbilitiesEntry
@@ -1142,6 +1160,7 @@ export declare const abilities: {
   special_bonus_unique_furion_2: AbilitiesEntry
   special_bonus_unique_furion_3: AbilitiesEntry
   special_bonus_unique_furion_4: AbilitiesEntry
+  special_bonus_unique_furion_force_of_nature_treants: AbilitiesEntry
   special_bonus_unique_furion_5: AbilitiesEntry
   special_bonus_unique_furion_6: AbilitiesEntry
   special_bonus_unique_furion_7: AbilitiesEntry
@@ -1241,6 +1260,7 @@ export declare const abilities: {
   weaver_shukuchi: AbilitiesEntry
   weaver_geminate_attack: AbilitiesEntry
   weaver_time_lapse: AbilitiesEntry
+  weaver_time_lapse_ally: AbilitiesEntry
   weaver_rewoven: AbilitiesEntry
   weaver_threads_of_fate: AbilitiesEntry
   jakiro_dual_breath: AbilitiesEntry
@@ -1271,6 +1291,7 @@ export declare const abilities: {
   chen_test_of_faith_teleport: AbilitiesEntry
   chen_holy_persuasion: AbilitiesEntry
   chen_martyrdom: AbilitiesEntry
+  chen_anoint: AbilitiesEntry
   chen_hand_of_god: AbilitiesEntry
   chen_zealot: AbilitiesEntry
   chen_innate_check_for_team_change: AbilitiesEntry
@@ -1381,6 +1402,7 @@ export declare const abilities: {
   lycan_summon_wolves: AbilitiesEntry
   lycan_wolf_bite: AbilitiesEntry
   lycan_howl: AbilitiesEntry
+  lycan_pack_hunter: AbilitiesEntry
   lycan_feral_impulse: AbilitiesEntry
   lycan_shapeshift: AbilitiesEntry
   lycan_summon_wolves_critical_strike: AbilitiesEntry
@@ -1396,6 +1418,9 @@ export declare const abilities: {
   brewmaster_drunken_brawler_brew_up: AbilitiesEntry
   brewmaster_liquid_courage: AbilitiesEntry
   brewmaster_primal_split: AbilitiesEntry
+  brewmaster_primal_split_earth_brewling: AbilitiesEntry
+  brewmaster_primal_split_storm_brewling: AbilitiesEntry
+  brewmaster_primal_split_fire_brewling: AbilitiesEntry
   brewmaster_primal_split_cancel: AbilitiesEntry
   brewmaster_primal_companion: AbilitiesEntry
   brewmaster_earth_hurl_boulder: AbilitiesEntry
@@ -1429,6 +1454,7 @@ export declare const abilities: {
   lone_druid_true_form_druid: AbilitiesEntry
   lone_druid_true_form_battle_cry: AbilitiesEntry
   lone_druid_spirit_bear_return: AbilitiesEntry
+  lone_druid_spirit_bear_summon_druid: AbilitiesEntry
   lone_druid_spirit_bear_entangle: AbilitiesEntry
   lone_druid_entangle: AbilitiesEntry
   lone_druid_spirit_bear_defender: AbilitiesEntry
@@ -1452,6 +1478,9 @@ export declare const abilities: {
   chaos_knight_phantasmagoria: AbilitiesEntry
   chaos_knight_reins_of_chaos: AbilitiesEntry
   chaos_knight_fundamental_forging: AbilitiesEntry
+  chaos_knight_armageddon: AbilitiesEntry
+  chaos_knight_armageddons_flank: AbilitiesEntry
+  chaos_knight_armageddons_flank_end: AbilitiesEntry
   AbilityCastPoint: AbilitiesEntry
   AbilityCastAnimation: AbilitiesEntry
   meepo_earthbind: AbilitiesEntry
@@ -1463,7 +1492,6 @@ export declare const abilities: {
   meepo_petrify: AbilitiesEntry
   meepo_pack_rat: AbilitiesEntry
   meepo_sticky_fingers: AbilitiesEntry
-  meepo_fling: AbilitiesEntry
   meepo_fling_release: AbilitiesEntry
   meepo_geomancy: AbilitiesEntry
   treant_natures_guise: AbilitiesEntry
@@ -1490,6 +1518,7 @@ export declare const abilities: {
   undying_tombstone_zombie_aura: AbilitiesEntry
   undying_tombstone_zombie_deathstrike: AbilitiesEntry
   undying_flesh_golem: AbilitiesEntry
+  undying_bite: AbilitiesEntry
   undying_tombstone_grab: AbilitiesEntry
   undying_tombstone_unit_grab: AbilitiesEntry
   undying_ceaseless_dirge: AbilitiesEntry
@@ -1536,6 +1565,7 @@ export declare const abilities: {
   nyx_assassin_nyxth_sense: AbilitiesEntry
   nyx_assassin_innate_mana_burn: AbilitiesEntry
   nyx_assassin_neuro_sting: AbilitiesEntry
+  nyx_assassin_scarab_metabolism: AbilitiesEntry
   naga_siren_mirror_image: AbilitiesEntry
   naga_siren_ensnare: AbilitiesEntry
   naga_siren_rip_tide: AbilitiesEntry
@@ -1976,9 +2006,10 @@ export declare const abilities: {
   largo_croak_of_genius: AbilitiesEntry
   largo_catchy_lick: AbilitiesEntry
   largo_encore: AbilitiesEntry
-  special_bonus_unique_antimage_manavoid_aoe: AbilitiesEntry
+  special_bonus_unique_antimage_counterspell_reflect_duration: AbilitiesEntry
+  special_bonus_unique_antimage_mana_break_damage: AbilitiesEntry
   special_bonus_unique_antimage_5: AbilitiesEntry
-  special_bonus_unique_antimage_6: AbilitiesEntry
+  special_bonus_unique_antimage_4: AbilitiesEntry
   special_bonus_unique_antimage_3: AbilitiesEntry
   special_bonus_unique_antimage_8: AbilitiesEntry
   special_bonus_unique_antimage: AbilitiesEntry
@@ -2010,12 +2041,11 @@ export declare const abilities: {
   special_bonus_unique_crystal_maiden_1: AbilitiesEntry
   special_bonus_unique_crystal_maiden_2: AbilitiesEntry
   special_bonus_unique_juggernaut_omnislash_cooldown: AbilitiesEntry
-  special_bonus_unique_juggernaut: AbilitiesEntry
   special_bonus_unique_mirana_quiver_damage: AbilitiesEntry
   special_bonus_unique_nevermore_7: AbilitiesEntry
-  special_bonus_unique_nevermore_4: AbilitiesEntry
-  special_bonus_unique_nevermore_3: AbilitiesEntry
   special_bonus_unique_nevermore_frenzy_max_collection_count: AbilitiesEntry
+  special_bonus_unique_nevermore_3: AbilitiesEntry
+  special_bonus_unique_nevermore_frenzy_heal_per_soul: AbilitiesEntry
   special_bonus_unique_nevermore_1: AbilitiesEntry
   special_bonus_unique_nevermore_6: AbilitiesEntry
   special_bonus_unique_nevermore_frenzy_castspeed: AbilitiesEntry
@@ -2025,10 +2055,10 @@ export declare const abilities: {
   special_bonus_unique_morphling_7: AbilitiesEntry
   special_bonus_unique_morphling_waveform_cooldown: AbilitiesEntry
   special_bonus_unique_phantom_lancer_lance_slow_duration: AbilitiesEntry
-  special_bonus_unique_phantom_lancer_juxtapose_illusio_proc_chance: AbilitiesEntry
-  special_bonus_unique_phantom_lancer_illusion_lances: AbilitiesEntry
   special_bonus_unique_phantom_lancer_doppelwalk_cast_range: AbilitiesEntry
   special_bonus_unique_phantom_lancer_lance_damage: AbilitiesEntry
+  special_bonus_unique_phantom_lancer_juxtapose_illusio_proc_chance: AbilitiesEntry
+  special_bonus_unique_phantom_lancer_illusion_lances: AbilitiesEntry
   special_bonus_unique_phantom_lancer_juxtapose_damage_in: AbilitiesEntry
   special_bonus_unique_phantom_lancer_4: AbilitiesEntry
   special_bonus_unique_phantom_lancer_illusory_armaments_duration: AbilitiesEntry
@@ -2134,11 +2164,11 @@ export declare const abilities: {
   special_bonus_unique_shadow_shaman_3: AbilitiesEntry
   special_bonus_unique_shadow_shaman_4: AbilitiesEntry
   special_bonus_unique_slardar_7: AbilitiesEntry
-  special_bonus_unique_slardar_2: AbilitiesEntry
+  special_bonus_unique_slardar_4: AbilitiesEntry
   special_bonus_unique_slardar_5: AbilitiesEntry
   special_bonus_unique_slardar: AbilitiesEntry
   special_bonus_unique_slardar_6: AbilitiesEntry
-  special_bonus_unique_slardar_4: AbilitiesEntry
+  special_bonus_unique_slardar_2: AbilitiesEntry
   special_bonus_unique_slardar_3: AbilitiesEntry
   special_bonus_unique_tidehunter_3: AbilitiesEntry
   special_bonus_unique_tidehunter_5: AbilitiesEntry
@@ -2186,9 +2216,9 @@ export declare const abilities: {
   special_bonus_unique_necrophos_reaper_scythe_damage_per_health: AbilitiesEntry
   special_bonus_unique_necrophos: AbilitiesEntry
   special_bonus_unique_warlock_5: AbilitiesEntry
-  special_bonus_unique_warlock_upheaval_aoe: AbilitiesEntry
-  special_bonus_unique_warlock_10: AbilitiesEntry
   special_bonus_unique_warlock_7: AbilitiesEntry
+  special_bonus_unique_warlock_10: AbilitiesEntry
+  special_bonus_unique_warlock_shadow_word_damage: AbilitiesEntry
   special_bonus_unique_warlock_1: AbilitiesEntry
   special_bonus_unique_warlock_3: AbilitiesEntry
   special_bonus_unique_warlock_4: AbilitiesEntry
@@ -2208,9 +2238,9 @@ export declare const abilities: {
   special_bonus_unique_venomancer_poisonsting_regen_reduction: AbilitiesEntry
   special_bonus_unique_venomancer_plague_spread: AbilitiesEntry
   special_bonus_unique_venomancer_2: AbilitiesEntry
-  special_bonus_unique_venomancer_4: AbilitiesEntry
-  special_bonus_unique_venomancer_8: AbilitiesEntry
   special_bonus_unique_venomancer_5: AbilitiesEntry
+  special_bonus_unique_venomancer_8: AbilitiesEntry
+  special_bonus_unique_venomancer_plague_damage: AbilitiesEntry
   special_bonus_unique_venomancer: AbilitiesEntry
   special_bonus_unique_faceless_void_6: AbilitiesEntry
   special_bonus_unique_faceless_void_7: AbilitiesEntry
@@ -2226,11 +2256,11 @@ export declare const abilities: {
   special_bonus_unique_wraith_king_10: AbilitiesEntry
   special_bonus_unique_wraith_king_4: AbilitiesEntry
   special_bonus_unique_death_prophet_silence_aoe: AbilitiesEntry
-  special_bonus_unique_death_prophet_2: AbilitiesEntry
-  special_bonus_unique_death_prophet: AbilitiesEntry
-  special_bonus_unique_death_prophet_3: AbilitiesEntry
   special_bonus_unique_death_prophet_5: AbilitiesEntry
-  special_bonus_unique_death_prophet_exorcism_duration_on_kill: AbilitiesEntry
+  special_bonus_unique_death_prophet: AbilitiesEntry
+  special_bonus_unique_death_prophet_crypt_swarm_damage: AbilitiesEntry
+  special_bonus_unique_death_prophet_4: AbilitiesEntry
+  special_bonus_unique_death_prophet_2: AbilitiesEntry
   special_bonus_unique_phantom_assassin_4: AbilitiesEntry
   special_bonus_unique_phantom_assassin_7: AbilitiesEntry
   special_bonus_unique_phantom_assassin_3: AbilitiesEntry
@@ -2240,8 +2270,8 @@ export declare const abilities: {
   special_bonus_unique_phantom_assassin_2: AbilitiesEntry
   special_bonus_unique_phantom_assassin: AbilitiesEntry
   special_bonus_unique_pugna_4: AbilitiesEntry
-  special_bonus_unique_pugna_6: AbilitiesEntry
   special_bonus_unique_pugna_decrepify_ally_movespeed: AbilitiesEntry
+  special_bonus_unique_pugna_6: AbilitiesEntry
   special_bonus_unique_pugna_1: AbilitiesEntry
   special_bonus_unique_pugna_5: AbilitiesEntry
   special_bonus_unique_pugna_2: AbilitiesEntry
@@ -2276,7 +2306,7 @@ export declare const abilities: {
   special_bonus_unique_dragon_knight_9: AbilitiesEntry
   special_bonus_unique_dragon_knight: AbilitiesEntry
   special_bonus_unique_dragon_knight_wyrms_wrath_damage: AbilitiesEntry
-  special_bonus_unique_dazzle_nothl_projection_duration: AbilitiesEntry
+  special_bonus_unique_clockwerk_battery_assault_duration: AbilitiesEntry
   special_bonus_unique_clockwerk_hookshot_damage: AbilitiesEntry
   special_bonus_unique_clockwerk_5: AbilitiesEntry
   special_bonus_unique_clockwerk_3: AbilitiesEntry
@@ -2286,9 +2316,9 @@ export declare const abilities: {
   special_bonus_unique_clockwerk: AbilitiesEntry
   special_bonus_unique_leshrac_6: AbilitiesEntry
   special_bonus_unique_leshrac_4: AbilitiesEntry
-  special_bonus_unique_leshrac_7: AbilitiesEntry
-  special_bonus_unique_leshrac_3: AbilitiesEntry
   special_bonus_unique_leshrac_1: AbilitiesEntry
+  special_bonus_unique_leshrac_3: AbilitiesEntry
+  special_bonus_unique_leshrac_7: AbilitiesEntry
   special_bonus_unique_leshrac_pulse_nova_lightning: AbilitiesEntry
   special_bonus_unique_lifestealer_infest_damage: AbilitiesEntry
   special_bonus_unique_lifestealer_4: AbilitiesEntry
@@ -2297,7 +2327,6 @@ export declare const abilities: {
   special_bonus_unique_lifestealer_3: AbilitiesEntry
   special_bonus_unique_lifestealer: AbilitiesEntry
   special_bonus_unique_dark_seer_7: AbilitiesEntry
-  special_bonus_unique_dark_seer_5: AbilitiesEntry
   special_bonus_unique_dark_seer_2: AbilitiesEntry
   special_bonus_unique_dark_seer_6: AbilitiesEntry
   special_bonus_unique_dark_seer_13: AbilitiesEntry
@@ -2306,9 +2335,9 @@ export declare const abilities: {
   special_bonus_unique_dark_seer_3: AbilitiesEntry
   special_bonus_unique_clinkz_1: AbilitiesEntry
   special_bonus_unique_clinkz_10: AbilitiesEntry
-  special_bonus_unique_clinkz_9: AbilitiesEntry
-  special_bonus_unique_clinkz_7: AbilitiesEntry
   special_bonus_unique_clinkz_8: AbilitiesEntry
+  special_bonus_unique_clinkz_7: AbilitiesEntry
+  special_bonus_unique_clinkz_skeletons: AbilitiesEntry
   special_bonus_unique_clinkz_4: AbilitiesEntry
   special_bonus_unique_clinkz_3: AbilitiesEntry
   special_bonus_unique_omniknight_degen_aura_radius: AbilitiesEntry
@@ -2337,9 +2366,9 @@ export declare const abilities: {
   special_bonus_unique_broodmother_3: AbilitiesEntry
   special_bonus_unique_broodmother_6: AbilitiesEntry
   special_bonus_unique_broodmother_2: AbilitiesEntry
-  special_bonus_unique_broodmother_7: AbilitiesEntry
-  special_bonus_unique_broodmother_5: AbilitiesEntry
   special_bonus_unique_broodmother_4: AbilitiesEntry
+  special_bonus_unique_broodmother_5: AbilitiesEntry
+  special_bonus_unique_broodmother_7: AbilitiesEntry
   special_bonus_unique_broodmother_1: AbilitiesEntry
   special_bonus_unique_broodmother_web_speed: AbilitiesEntry
   special_bonus_unique_bounty_hunter_5: AbilitiesEntry
@@ -2350,6 +2379,7 @@ export declare const abilities: {
   special_bonus_unique_bounty_hunter_8: AbilitiesEntry
   special_bonus_unique_bounty_hunter_jinada_no_cooldown: AbilitiesEntry
   special_bonus_unique_weaver_shukuchi_movespeed: AbilitiesEntry
+  special_bonus_unique_weaver_threads_of_fate_damage: AbilitiesEntry
   special_bonus_unique_weaver_1: AbilitiesEntry
   special_bonus_unique_weaver_4: AbilitiesEntry
   special_bonus_unique_weaver_2: AbilitiesEntry
@@ -2384,8 +2414,8 @@ export declare const abilities: {
   special_bonus_unique_doom_9: AbilitiesEntry
   special_bonus_unique_doom_10: AbilitiesEntry
   special_bonus_unique_doom_11: AbilitiesEntry
-  special_bonus_unique_ancient_apparition_cold_feet_dps: AbilitiesEntry
   special_bonus_unique_ancient_apparition_cold_feet_distance: AbilitiesEntry
+  special_bonus_unique_ancient_apparition_bone_chill: AbilitiesEntry
   special_bonus_unique_ursa_4: AbilitiesEntry
   special_bonus_unique_ursa_maul_health: AbilitiesEntry
   special_bonus_unique_ursa_8: AbilitiesEntry
@@ -2401,11 +2431,11 @@ export declare const abilities: {
   special_bonus_unique_spirit_breaker_4: AbilitiesEntry
   special_bonus_unique_gyrocopter_homing_missile_damage: AbilitiesEntry
   special_bonus_unique_gyrocopter_6: AbilitiesEntry
-  special_bonus_unique_gyrocopter_flak_cannon_bonus_damage: AbilitiesEntry
+  special_bonus_unique_gyrocopter_5: AbilitiesEntry
   special_bonus_unique_gyrocopter_2: AbilitiesEntry
   special_bonus_unique_gyrocopter_3: AbilitiesEntry
   special_bonus_unique_gyrocopter_1: AbilitiesEntry
-  special_bonus_unique_gyrocopter_5: AbilitiesEntry
+  special_bonus_unique_gyrocopter_4: AbilitiesEntry
   special_bonus_unique_alchemist_weaponry_power: AbilitiesEntry
   special_bonus_unique_alchemist: AbilitiesEntry
   special_bonus_unique_alchemist_5: AbilitiesEntry
@@ -2418,10 +2448,10 @@ export declare const abilities: {
   special_bonus_unique_invoker_3: AbilitiesEntry
   special_bonus_unique_invoker_5: AbilitiesEntry
   special_bonus_unique_invoker_9: AbilitiesEntry
-  special_bonus_unique_invoker_additional_chaos_meteors: AbilitiesEntry
+  special_bonus_unique_invoker_13: AbilitiesEntry
   special_bonus_unique_invoker_forged_spirit_armor_reduction: AbilitiesEntry
   special_bonus_unique_invoker_2: AbilitiesEntry
-  special_bonus_unique_invoker_13: AbilitiesEntry
+  special_bonus_unique_invoker_additional_chaos_meteors: AbilitiesEntry
   special_bonus_unique_silencer_brain_drain_damage: AbilitiesEntry
   special_bonus_unique_silencer_7: AbilitiesEntry
   special_bonus_unique_silencer_5: AbilitiesEntry
@@ -2504,14 +2534,13 @@ export declare const abilities: {
   special_bonus_unique_nyx_jolt_cooldown: AbilitiesEntry
   special_bonus_unique_nyx_6: AbilitiesEntry
   special_bonus_unique_nyx_2: AbilitiesEntry
-  special_bonus_unique_nyx: AbilitiesEntry
   special_bonus_unique_naga_siren_reel_in_speed: AbilitiesEntry
   special_bonus_unique_naga_siren_2: AbilitiesEntry
   special_bonus_unique_naga_siren_4: AbilitiesEntry
-  special_bonus_unique_naga_siren_3: AbilitiesEntry
+  special_bonus_unique_naga_siren_eelskin_evasion: AbilitiesEntry
   special_bonus_unique_naga_siren_5: AbilitiesEntry
-  special_bonus_unique_naga_siren: AbilitiesEntry
   special_bonus_unique_naga_siren_6: AbilitiesEntry
+  special_bonus_unique_naga_siren: AbilitiesEntry
   special_bonus_unique_keeper_of_the_light_8: AbilitiesEntry
   special_bonus_unique_keeper_of_the_light_illuminate_cooldown: AbilitiesEntry
   special_bonus_unique_keeper_of_the_light_11: AbilitiesEntry
@@ -2543,9 +2572,9 @@ export declare const abilities: {
   special_bonus_unique_slark_7: AbilitiesEntry
   special_bonus_unique_slark_3: AbilitiesEntry
   special_bonus_unique_slark_5: AbilitiesEntry
-  special_bonus_unique_medusa_gorgons_grasp_radius: AbilitiesEntry
+  special_bonus_unique_medusa_gorgons_grasp_duration: AbilitiesEntry
   special_bonus_unique_medusa_8: AbilitiesEntry
-  special_bonus_unique_medusa_gorgons_grasp_volleys: AbilitiesEntry
+  special_bonus_unique_medusa_gorgons_grasp_radius: AbilitiesEntry
   special_bonus_unique_medusa_5: AbilitiesEntry
   special_bonus_unique_medusa_snake_damage: AbilitiesEntry
   special_bonus_unique_medusa_2: AbilitiesEntry
@@ -2589,6 +2618,7 @@ export declare const abilities: {
   special_bonus_unique_tusk: AbilitiesEntry
   special_bonus_unique_tusk_shard_dps: AbilitiesEntry
   special_bonus_unique_tusk_4: AbilitiesEntry
+  special_bonus_unique_skywrath_scion_shield_barrier: AbilitiesEntry
   special_bonus_unique_skywrath_6: AbilitiesEntry
   special_bonus_unique_skywrath: AbilitiesEntry
   special_bonus_unique_skywrath_concussive_shot_slow: AbilitiesEntry
@@ -2597,20 +2627,20 @@ export declare const abilities: {
   special_bonus_unique_skywrath_2: AbilitiesEntry
   special_bonus_unique_skywrath_5: AbilitiesEntry
   special_bonus_unique_abaddon_borrowed_time_cd: AbilitiesEntry
+  special_bonus_unique_elder_titan_2: AbilitiesEntry
   special_bonus_unique_elder_titan_bonus_spirit_speed: AbilitiesEntry
   special_bonus_unique_elder_titan_4: AbilitiesEntry
-  special_bonus_unique_elder_titan_2: AbilitiesEntry
-  special_bonus_unique_elder_titan_momentum_attack_speed: AbilitiesEntry
   special_bonus_unique_elder_titan: AbilitiesEntry
   special_bonus_unique_elder_titan_5: AbilitiesEntry
   special_bonus_unique_elder_titan_3: AbilitiesEntry
-  special_bonus_unique_legion_commander_9: AbilitiesEntry
+  special_bonus_unique_elder_titan_momentum_attack_speed: AbilitiesEntry
+  special_bonus_unique_legion_commander_overwhelming_odds_attack_speed: AbilitiesEntry
   special_bonus_unique_legion_commander_outfight_them_armor: AbilitiesEntry
   special_bonus_unique_legion_commander_6: AbilitiesEntry
   special_bonus_unique_legion_commander_4: AbilitiesEntry
   special_bonus_unique_legion_commander_duel_duration: AbilitiesEntry
   special_bonus_unique_legion_commander_3: AbilitiesEntry
-  special_bonus_unique_legion_commander_7: AbilitiesEntry
+  special_bonus_unique_legion_commander_moment_of_courage_crit: AbilitiesEntry
   special_bonus_unique_legion_commander_duel_refresh_on_victory: AbilitiesEntry
   special_bonus_unique_earth_spirit_rolling_boulder_stun: AbilitiesEntry
   special_bonus_unique_terrorblade_2: AbilitiesEntry
@@ -2628,7 +2658,7 @@ export declare const abilities: {
   special_bonus_unique_oracle_5: AbilitiesEntry
   special_bonus_unique_oracle_7: AbilitiesEntry
   special_bonus_unique_oracle: AbilitiesEntry
-  special_bonus_unique_techies_3: AbilitiesEntry
+  special_bonus_unique_techies_6: AbilitiesEntry
   special_bonus_unique_techies: AbilitiesEntry
   special_bonus_unique_techies_tazer_duration: AbilitiesEntry
   special_bonus_unique_techies_2: AbilitiesEntry
@@ -2665,7 +2695,7 @@ export declare const abilities: {
   special_bonus_unique_grimstroke_4: AbilitiesEntry
   special_bonus_unique_grimstroke_1: AbilitiesEntry
   special_bonus_unique_grimstroke_3: AbilitiesEntry
-  special_bonus_unique_mars_rebuke_radius: AbilitiesEntry
+  special_bonus_unique_mars_bulwark_damage_reduction: AbilitiesEntry
   special_bonus_unique_mars_rebuke_cooldown: AbilitiesEntry
   special_bonus_unique_mars_spear_bonus_damage: AbilitiesEntry
   special_bonus_unique_mars_arena_of_blood_damage: AbilitiesEntry
@@ -2683,7 +2713,7 @@ export declare const abilities: {
   special_bonus_unique_snapfire_5: AbilitiesEntry
   special_bonus_unique_snapfire_2: AbilitiesEntry
   special_bonus_unique_snapfire_8: AbilitiesEntry
-  special_bonus_unique_snapfire_firesnap_cookie_additional_charge: AbilitiesEntry
+  special_bonus_unique_snapfire_scatterblast_knockback: AbilitiesEntry
   special_bonus_unique_snapfire_6: AbilitiesEntry
   special_bonus_unique_snapfire_1: AbilitiesEntry
   special_bonus_unique_hoodwink_bushwhack_damage: AbilitiesEntry
@@ -2703,9 +2733,9 @@ export declare const abilities: {
   special_bonus_unique_marci_guardian_strong_dispel: AbilitiesEntry
   special_bonus_unique_primal_beast_colossal_trample: AbilitiesEntry
   special_bonus_unique_muerta_dead_shot_range: AbilitiesEntry
-  special_bonus_unique_muerta_calling_hp_regen: AbilitiesEntry
-  special_bonus_unique_muerta_pierce_the_veil_duration: AbilitiesEntry
   special_bonus_unique_muerta_the_calling_num_revenants: AbilitiesEntry
+  special_bonus_unique_muerta_pierce_the_veil_duration: AbilitiesEntry
+  special_bonus_unique_muerta_the_calling_slow: AbilitiesEntry
   special_bonus_unique_muerta_gunslinger_double_shot_chance: AbilitiesEntry
   special_bonus_unique_muerta_dead_shot_charges: AbilitiesEntry
   special_bonus_unique_ringmaster_dagger_charge: AbilitiesEntry
@@ -2726,6 +2756,7 @@ export declare const abilities: {
   special_bonus_unique_largo_7: AbilitiesEntry
   special_bonus_unique_largo_5: AbilitiesEntry
   special_bonus_unique_spectre_haunt_cooldown: AbilitiesEntry
+  special_bonus_unique_ancient_apparition_cold_feet_dps: AbilitiesEntry
   special_bonus_unique_invoker_chaos_meteor_size: AbilitiesEntry
   special_bonus_unique_invoker_cold_snap_heal: AbilitiesEntry
   special_bonus_unique_invoker_orb_levels: AbilitiesEntry
@@ -2737,8 +2768,8 @@ export declare const abilities: {
   special_bonus_unique_rubick_arcane_supremacy: AbilitiesEntry
   special_bonus_unique_mars_spear_cooldown: AbilitiesEntry
   special_bonus_unique_mars_rebuke_slow: AbilitiesEntry
+  special_bonus_unique_mars_rebuke_radius: AbilitiesEntry
   special_bonus_unique_mars_bulwark_speed: AbilitiesEntry
-  special_bonus_unique_mars_bulwark_damage_reduction: AbilitiesEntry
   special_bonus_unique_mars_bulwark_redirect_chance: AbilitiesEntry
   special_bonus_unique_mars_bulwark_cooldown: AbilitiesEntry
   special_bonus_unique_mars_arena_cooldown: AbilitiesEntry
@@ -2750,6 +2781,7 @@ export declare const abilities: {
   special_bonus_unique_void_spirit_9: AbilitiesEntry
   special_bonus_unique_snapfire_3: AbilitiesEntry
   special_bonus_unique_snapfire_mortimer_kisses_impact_damage: AbilitiesEntry
+  special_bonus_unique_snapfire_firesnap_cookie_additional_charge: AbilitiesEntry
   special_bonus_unique_hoodwink_sharpshooter_speed: AbilitiesEntry
   special_bonus_unique_hoodwink_sharpshooter_pure_damage: AbilitiesEntry
   special_bonus_unique_hoodwink_bushwhack_radius: AbilitiesEntry
@@ -2777,6 +2809,7 @@ export declare const abilities: {
   special_bonus_unique_kez_talon_toss_attack_factor: AbilitiesEntry
   special_bonus_unique_kez_falcon_rush_damage: AbilitiesEntry
   special_bonus_unique_kez_ravens_dispel: AbilitiesEntry
+  special_bonus_unique_kez_grapple_lifesteal: AbilitiesEntry
   special_bonus_unique_clockwerk_6: AbilitiesEntry
   special_bonus_unique_clockwerk_7: AbilitiesEntry
   special_bonus_unique_clockwerk_8: AbilitiesEntry
@@ -2791,8 +2824,9 @@ export declare const abilities: {
   special_bonus_unique_queen_of_pain: AbilitiesEntry
   special_bonus_unique_queen_of_pain_5: AbilitiesEntry
   special_bonus_unique_queen_of_pain_strike_heal: AbilitiesEntry
-  special_bonus_unique_antimage_4: AbilitiesEntry
+  special_bonus_unique_antimage_6: AbilitiesEntry
   special_bonus_unique_antimage_7: AbilitiesEntry
+  special_bonus_unique_antimage_manavoid_aoe: AbilitiesEntry
   special_bonus_unique_mirana_4_facet_mirana_sunlight: AbilitiesEntry
   special_bonus_unique_mirana_5_facet_mirana_sunlight: AbilitiesEntry
   special_bonus_unique_bounty_hunter_4: AbilitiesEntry
@@ -2824,6 +2858,7 @@ export declare const abilities: {
   special_bonus_unique_sven: AbilitiesEntry
   special_bonus_unique_sven_6: AbilitiesEntry
   special_bonus_unique_dark_seer_4: AbilitiesEntry
+  special_bonus_unique_dark_seer_5: AbilitiesEntry
   special_bonus_unique_dark_seer_8: AbilitiesEntry
   special_bonus_unique_dark_seer_9: AbilitiesEntry
   special_bonus_unique_dark_seer_10: AbilitiesEntry
@@ -2836,14 +2871,17 @@ export declare const abilities: {
   special_bonus_unique_warlock_6: AbilitiesEntry
   special_bonus_unique_warlock_8: AbilitiesEntry
   special_bonus_unique_warlock_9: AbilitiesEntry
+  special_bonus_unique_warlock_upheaval_aoe: AbilitiesEntry
   special_bonus_unique_warlock_shadow_word_duration: AbilitiesEntry
   special_bonus_unique_vengeful_spirit_3: AbilitiesEntry
   special_bonus_unique_vengeful_spirit_6: AbilitiesEntry
   special_bonus_unique_vengeful_spirit_7: AbilitiesEntry
   special_bonus_unique_vengeful_spirit_8: AbilitiesEntry
   special_bonus_unique_vengeful_spirit_swap_damage_reduction: AbilitiesEntry
+  special_bonus_unique_venomancer_4: AbilitiesEntry
   special_bonus_unique_venomancer_6: AbilitiesEntry
   special_bonus_unique_venomancer_7: AbilitiesEntry
+  special_bonus_unique_venomancer_plague_spread_count: AbilitiesEntry
   special_bonus_unique_morphling_2: AbilitiesEntry
   special_bonus_unique_morphling_3: AbilitiesEntry
   special_bonus_unique_morphling_4: AbilitiesEntry
@@ -2863,6 +2901,7 @@ export declare const abilities: {
   special_bonus_unique_bane_6: AbilitiesEntry
   special_bonus_unique_bane_7: AbilitiesEntry
   special_bonus_unique_nevermore_2: AbilitiesEntry
+  special_bonus_unique_nevermore_4: AbilitiesEntry
   special_bonus_unique_nevermore_5: AbilitiesEntry
   special_bonus_unique_nevermore_shadowraze_cooldown: AbilitiesEntry
   special_bonus_unique_templar_assassin_2: AbilitiesEntry
@@ -2896,6 +2935,7 @@ export declare const abilities: {
   special_bonus_unique_wraith_king_9: AbilitiesEntry
   special_bonus_unique_wraith_king_facet_2: AbilitiesEntry
   special_bonus_unique_wraith_king_vampiric_skeleton_duration: AbilitiesEntry
+  special_bonus_unique_wraith_king_mortal_strike_potency: AbilitiesEntry
   special_bonus_unique_kunkka: AbilitiesEntry
   special_bonus_unique_kunkka_ghostship_cooldown: AbilitiesEntry
   special_bonus_unique_kunkka_3: AbilitiesEntry
@@ -2929,8 +2969,11 @@ export declare const abilities: {
   special_bonus_unique_clinkz_2_Note0: AbilitiesEntry
   special_bonus_unique_clinkz_5: AbilitiesEntry
   special_bonus_unique_clinkz_6: AbilitiesEntry
+  special_bonus_unique_clinkz_9: AbilitiesEntry
   special_bonus_unique_clinkz_11: AbilitiesEntry
   special_bonus_unique_clinkz_12: AbilitiesEntry
+  special_bonus_unique_clinkz_engulfing_step: AbilitiesEntry
+  special_bonus_unique_juggernaut: AbilitiesEntry
   special_bonus_unique_juggernaut_omnislash_dispel: AbilitiesEntry
   special_bonus_unique_juggernaut_omnislash_cast_range: AbilitiesEntry
   special_bonus_unique_juggernaut_blade_form_agility_per_stack: AbilitiesEntry
@@ -2941,6 +2984,7 @@ export declare const abilities: {
   special_bonus_unique_night_stalker_6: AbilitiesEntry
   special_bonus_unique_night_stalker_7: AbilitiesEntry
   special_bonus_unique_night_stalker_midnight_feast_duration: AbilitiesEntry
+  special_bonus_unique_nyx: AbilitiesEntry
   special_bonus_unique_nyx_5: AbilitiesEntry
   special_bonus_unique_nyx_carapace_reflect_duration: AbilitiesEntry
   special_bonus_unique_nyx_vendetta_cd_manacost: AbilitiesEntry
@@ -3014,11 +3058,13 @@ export declare const abilities: {
   special_bonus_unique_lion_manadrain_damage: AbilitiesEntry
   special_bonus_unique_skywrath_7: AbilitiesEntry
   special_bonus_unique_skywrath_arcane_bolt_lifesteal: AbilitiesEntry
+  special_bonus_unique_skywrath_arcane_bolt_count: AbilitiesEntry
   special_bonus_unique_medusa_3: AbilitiesEntry
   special_bonus_unique_medusa_4: AbilitiesEntry
   special_bonus_unique_medusa_6: AbilitiesEntry
   special_bonus_unique_medusa_7: AbilitiesEntry
   special_bonus_unique_medusa_stone_gaze_cooldown: AbilitiesEntry
+  special_bonus_unique_medusa_gorgons_grasp_volleys: AbilitiesEntry
   special_bonus_unique_ogre_magi_5: AbilitiesEntry
   special_bonus_unique_silencer: AbilitiesEntry
   special_bonus_unique_silencer_2: AbilitiesEntry
@@ -3027,10 +3073,10 @@ export declare const abilities: {
   special_bonus_unique_silencer_glaives_bounces: AbilitiesEntry
   special_bonus_unique_silencer_arcane_curse_charges: AbilitiesEntry
   special_bonus_unique_silencer_glaives_pierce: AbilitiesEntry
-  special_bonus_unique_death_prophet_4: AbilitiesEntry
+  special_bonus_unique_death_prophet_3: AbilitiesEntry
   special_bonus_unique_death_prophet_crypt_swarm_slow: AbilitiesEntry
   special_bonus_unique_death_prophet_silence_slow: AbilitiesEntry
-  special_bonus_unique_death_prophet_crypt_swarm_damage: AbilitiesEntry
+  special_bonus_unique_death_prophet_exorcism_duration_on_kill: AbilitiesEntry
   special_bonus_unique_phantom_assassin_2_facet_phantom_assassin_methodical: AbilitiesEntry
   special_bonus_unique_phantom_assassin_8: AbilitiesEntry
   special_bonus_unique_phantom_assassin_9: AbilitiesEntry
@@ -3046,6 +3092,7 @@ export declare const abilities: {
   special_bonus_unique_magnus_4: AbilitiesEntry
   special_bonus_unique_earth_spirit_rolling_boulder_cooldown: AbilitiesEntry
   special_bonus_unique_naga_siren_2_facet_naga_siren_active_riptide: AbilitiesEntry
+  special_bonus_unique_naga_siren_3: AbilitiesEntry
   special_bonus_unique_naga_siren_7: AbilitiesEntry
   special_bonus_unique_naga_siren_net_cooldown: AbilitiesEntry
   special_bonus_unique_naga_siren_net_breaks: AbilitiesEntry
@@ -3066,18 +3113,20 @@ export declare const abilities: {
   special_bonus_unique_drow_ranger_gust_invis: AbilitiesEntry
   special_bonus_unique_slardar_8: AbilitiesEntry
   special_bonus_unique_slardar_slithereen_crush_stun: AbilitiesEntry
+  special_bonus_unique_slardar_bash_attacks: AbilitiesEntry
   special_bonus_unique_lina_5: AbilitiesEntry
   special_bonus_unique_lina_8: AbilitiesEntry
   special_bonus_unique_lina_supercharge_stacks: AbilitiesEntry
   special_bonus_unique_lina_supercharge_duration: AbilitiesEntry
   special_bonus_unique_ancient_apparition_4: AbilitiesEntry
+  special_bonus_unique_ancient_apparition_vortex_slow: AbilitiesEntry
   special_bonus_unique_disruptor_2_Facet_disruptor_line_walls: AbilitiesEntry
   special_bonus_unique_disruptor_3: AbilitiesEntry
   special_bonus_unique_disruptor_5_Facet_disruptor_line_walls: AbilitiesEntry
   special_bonus_unique_disruptor_6: AbilitiesEntry
   special_bonus_unique_disruptor_kinetic_cooldown_share: AbilitiesEntry
   special_bonus_unique_disruptor_kinetic_damage: AbilitiesEntry
-  special_bonus_unique_gyrocopter_4: AbilitiesEntry
+  special_bonus_unique_gyrocopter_flak_cannon_bonus_damage: AbilitiesEntry
   special_bonus_unique_gyrocopter_flak_cannon_range: AbilitiesEntry
   special_bonus_unique_keeper_of_the_light_4: AbilitiesEntry
   special_bonus_unique_keeper_of_the_light_6: AbilitiesEntry
@@ -3091,7 +3140,9 @@ export declare const abilities: {
   special_bonus_unique_legion_commander: AbilitiesEntry
   special_bonus_unique_legion_commander_2: AbilitiesEntry
   special_bonus_unique_legion_commander_5: AbilitiesEntry
+  special_bonus_unique_legion_commander_7: AbilitiesEntry
   special_bonus_unique_legion_commander_8: AbilitiesEntry
+  special_bonus_unique_legion_commander_9: AbilitiesEntry
   special_bonus_unique_legion_commander_pta_movespeed: AbilitiesEntry
   special_bonus_unique_puck_3: AbilitiesEntry
   special_bonus_unique_puck_4: AbilitiesEntry
@@ -3124,6 +3175,7 @@ export declare const abilities: {
   special_bonus_unique_wisp_8: AbilitiesEntry
   special_bonus_unique_wisp_9: AbilitiesEntry
   special_bonus_unique_wisp_11: AbilitiesEntry
+  special_bonus_unique_techies_3: AbilitiesEntry
   special_bonus_unique_arc_warden_2: AbilitiesEntry
   special_bonus_unique_arc_warden_6: AbilitiesEntry
   special_bonus_unique_meepo: AbilitiesEntry
@@ -4450,6 +4502,58 @@ export declare const ability_ids: {
   "1877": AbilityIdsEntry
   "1878": AbilityIdsEntry
   "1879": AbilityIdsEntry
+  "1885": AbilityIdsEntry
+  "1886": AbilityIdsEntry
+  "1887": AbilityIdsEntry
+  "1888": AbilityIdsEntry
+  "1889": AbilityIdsEntry
+  "1890": AbilityIdsEntry
+  "1891": AbilityIdsEntry
+  "1892": AbilityIdsEntry
+  "1893": AbilityIdsEntry
+  "1894": AbilityIdsEntry
+  "1895": AbilityIdsEntry
+  "1896": AbilityIdsEntry
+  "1897": AbilityIdsEntry
+  "1898": AbilityIdsEntry
+  "1899": AbilityIdsEntry
+  "1900": AbilityIdsEntry
+  "1901": AbilityIdsEntry
+  "1902": AbilityIdsEntry
+  "1903": AbilityIdsEntry
+  "1904": AbilityIdsEntry
+  "1905": AbilityIdsEntry
+  "1906": AbilityIdsEntry
+  "1907": AbilityIdsEntry
+  "1908": AbilityIdsEntry
+  "1909": AbilityIdsEntry
+  "1910": AbilityIdsEntry
+  "1913": AbilityIdsEntry
+  "1915": AbilityIdsEntry
+  "1918": AbilityIdsEntry
+  "1919": AbilityIdsEntry
+  "1920": AbilityIdsEntry
+  "1921": AbilityIdsEntry
+  "1922": AbilityIdsEntry
+  "1923": AbilityIdsEntry
+  "1924": AbilityIdsEntry
+  "1925": AbilityIdsEntry
+  "1926": AbilityIdsEntry
+  "1927": AbilityIdsEntry
+  "1928": AbilityIdsEntry
+  "1929": AbilityIdsEntry
+  "1930": AbilityIdsEntry
+  "1931": AbilityIdsEntry
+  "1932": AbilityIdsEntry
+  "1933": AbilityIdsEntry
+  "1934": AbilityIdsEntry
+  "1935": AbilityIdsEntry
+  "1936": AbilityIdsEntry
+  "1937": AbilityIdsEntry
+  "1938": AbilityIdsEntry
+  "1939": AbilityIdsEntry
+  "1940": AbilityIdsEntry
+  "1956": AbilityIdsEntry
   "2091": AbilityIdsEntry
   "2092": AbilityIdsEntry
   "2093": AbilityIdsEntry
@@ -6326,6 +6430,8 @@ export declare const ancients: {
   npc_dota_neutral_ice_shaman: AncientsEntry
   npc_dota_neutral_frostbitten_golem: AncientsEntry
   npc_dota_neutral_big_thunder_lizard: AncientsEntry
+  npc_dota_neutral_ogre_seal: AncientsEntry
+  npc_dota_neutral_ogre_seal_pup: AncientsEntry
   npc_dota_neutral_small_thunder_lizard: AncientsEntry
   npc_dota_neutral_black_drake: AncientsEntry
   npc_dota_neutral_black_dragon: AncientsEntry
@@ -14102,6 +14208,32 @@ export declare const item_ids: {
   "1873": ItemIdsEntry
   "1874": ItemIdsEntry
   "1875": ItemIdsEntry
+  "1876": ItemIdsEntry
+  "1880": ItemIdsEntry
+  "1881": ItemIdsEntry
+  "1882": ItemIdsEntry
+  "1883": ItemIdsEntry
+  "1884": ItemIdsEntry
+  "1911": ItemIdsEntry
+  "1912": ItemIdsEntry
+  "1914": ItemIdsEntry
+  "1916": ItemIdsEntry
+  "1917": ItemIdsEntry
+  "1941": ItemIdsEntry
+  "1942": ItemIdsEntry
+  "1943": ItemIdsEntry
+  "1944": ItemIdsEntry
+  "1945": ItemIdsEntry
+  "1946": ItemIdsEntry
+  "1947": ItemIdsEntry
+  "1948": ItemIdsEntry
+  "1949": ItemIdsEntry
+  "1950": ItemIdsEntry
+  "1951": ItemIdsEntry
+  "1952": ItemIdsEntry
+  "1953": ItemIdsEntry
+  "1954": ItemIdsEntry
+  "1955": ItemIdsEntry
   "2091": ItemIdsEntry
   "2092": ItemIdsEntry
   "2093": ItemIdsEntry
@@ -14219,6 +14351,8 @@ export declare const items: {
   great_famango: ItemsEntry
   greater_famango: ItemsEntry
   blood_grenade: ItemsEntry
+  recipe_bloodslinger: ItemsEntry
+  bloodslinger: ItemsEntry
   royale_with_cheese: ItemsEntry
   flask: ItemsEntry
   dust: ItemsEntry
@@ -14254,6 +14388,8 @@ export declare const items: {
   recipe_phylactery: ItemsEntry
   phylactery: ItemsEntry
   angels_demise: ItemsEntry
+  recipe_caduceus: ItemsEntry
+  caduceus: ItemsEntry
   recipe_hand_of_midas: ItemsEntry
   hand_of_midas: ItemsEntry
   oblivion_staff: ItemsEntry
@@ -14271,6 +14407,7 @@ export declare const items: {
   recipe_mekansm: ItemsEntry
   mekansm: ItemsEntry
   vladmir: ItemsEntry
+  ristuls_devotion: ItemsEntry
   recipe_wraith_pact: ItemsEntry
   wraith_pact: ItemsEntry
   recipe_buckler: ItemsEntry
@@ -14338,6 +14475,8 @@ export declare const items: {
   lotus_orb: ItemsEntry
   recipe_meteor_hammer: ItemsEntry
   meteor_hammer: ItemsEntry
+  recipe_starforge: ItemsEntry
+  starforge: ItemsEntry
   nullifier: ItemsEntry
   recipe_aeon_disk: ItemsEntry
   aeon_disk: ItemsEntry
@@ -14397,6 +14536,7 @@ export declare const items: {
   helm_of_the_dominator: ItemsEntry
   recipe_helm_of_the_overlord: ItemsEntry
   helm_of_the_overlord: ItemsEntry
+  recipe_maelstrom: ItemsEntry
   maelstrom: ItemsEntry
   recipe_gungir: ItemsEntry
   gungir: ItemsEntry
@@ -14435,8 +14575,6 @@ export declare const items: {
   tome_of_knowledge: ItemsEntry
   recipe_veil_of_discord: ItemsEntry
   veil_of_discord: ItemsEntry
-  recipe_revenants_brooch: ItemsEntry
-  revenants_brooch: ItemsEntry
   recipe_devastator: ItemsEntry
   devastator: ItemsEntry
   recipe_guardian_greaves: ItemsEntry
@@ -14449,6 +14587,8 @@ export declare const items: {
   abyssal_blade: ItemsEntry
   recipe_heavens_halberd: ItemsEntry
   heavens_halberd: ItemsEntry
+  recipe_skypiercer: ItemsEntry
+  skypiercer: ItemsEntry
   ring_of_aquila: ItemsEntry
   tranquil_boots: ItemsEntry
   shadow_amulet: ItemsEntry
@@ -14470,7 +14610,7 @@ export declare const items: {
   quickening_charm: ItemsEntry
   philosophers_stone: ItemsEntry
   force_boots: ItemsEntry
-  desolator_2: ItemsEntry
+  stygian_desolator: ItemsEntry
   phoenix_ash: ItemsEntry
   seer_stone: ItemsEntry
   greater_mango: ItemsEntry
@@ -14554,7 +14694,6 @@ export declare const items: {
   lance_of_pursuit: ItemsEntry
   occult_bracelet: ItemsEntry
   ogre_seal_totem: ItemsEntry
-  recipe_harpoon: ItemsEntry
   harpoon: ItemsEntry
   defiant_shell: ItemsEntry
   eye_of_the_vizier: ItemsEntry
@@ -14570,6 +14709,7 @@ export declare const items: {
   tier4_token: ItemsEntry
   tier5_token: ItemsEntry
   vindicators_axe: ItemsEntry
+  revenants_brooch: ItemsEntry
   duelist_gloves: ItemsEntry
   ancient_guardian: ItemsEntry
   safety_bubble: ItemsEntry
@@ -14584,6 +14724,9 @@ export declare const items: {
   rattlecage: ItemsEntry
   doubloon: ItemsEntry
   roshans_banner: ItemsEntry
+  stone_of_recall: ItemsEntry
+  horn_of_battle: ItemsEntry
+  horn_of_battle_greater: ItemsEntry
   black_grimoire: ItemsEntry
   grisgris: ItemsEntry
   enhancement_vast: ItemsEntry
@@ -14647,6 +14790,10 @@ export declare const items: {
   stonefeather_satchel: ItemsEntry
   enchanters_bauble: ItemsEntry
   harmonizer: ItemsEntry
+  helm_of_the_hivemind: ItemsEntry
+  claszian_timepiece: ItemsEntry
+  brick: ItemsEntry
+  balmhook: ItemsEntry
   conjurers_catalyst: ItemsEntry
   enhancement_vital: ItemsEntry
   enhancement_hulking: ItemsEntry
@@ -14659,6 +14806,12 @@ export declare const items: {
   partisans_brand: ItemsEntry
   enhancement_nimble: ItemsEntry
   tidehunter_fish: ItemsEntry
+  red_ledger: ItemsEntry
+  berserkers_hood: ItemsEntry
+  vile_phial: ItemsEntry
+  nothl_sigil: ItemsEntry
+  recipe_berserkers_sabatons: ItemsEntry
+  berserkers_sabatons: ItemsEntry
   diffusal_blade_2: ItemsEntry
 }
 
@@ -14701,8 +14854,10 @@ export declare const neutral_abilities: {
   polar_furbolg_ursa_warrior_thunder_clap: NeutralAbilitiesEntry
   furbolg_enrage_damage: NeutralAbilitiesEntry
   warpine_raider_seed_shot: NeutralAbilitiesEntry
-  mud_golem_hurl_boulder: NeutralAbilitiesEntry
+  mud_golem_hurl_big_boulder: NeutralAbilitiesEntry
   mud_golem_rock_destroy: NeutralAbilitiesEntry
+  radigull_eggstremism: NeutralAbilitiesEntry
+  mud_golem_hurl_boulder: NeutralAbilitiesEntry
   ogre_bruiser_ogre_smash: NeutralAbilitiesEntry
   ogre_magi_frost_armor: NeutralAbilitiesEntry
   giant_wolf_intimidate: NeutralAbilitiesEntry
@@ -14718,19 +14873,24 @@ export declare const neutral_abilities: {
   spawnlord_aura: NeutralAbilitiesEntry
   spawnlord_master_stomp: NeutralAbilitiesEntry
   spawnlord_master_freeze: NeutralAbilitiesEntry
+  eimermole_miners_aura: NeutralAbilitiesEntry
+  eimermole_miners_slam: NeutralAbilitiesEntry
+  odobenus_blight: NeutralAbilitiesEntry
   ancient_rock_golem_weakening_aura: NeutralAbilitiesEntry
   granite_golem_hp_aura: NeutralAbilitiesEntry
   ice_shaman_incendiary_bomb: NeutralAbilitiesEntry
   frostbitten_golem_time_warp_aura: NeutralAbilitiesEntry
   big_thunder_lizard_slam: NeutralAbilitiesEntry
   big_thunder_lizard_frenzy: NeutralAbilitiesEntry
+  beastmaster_thunderhide_drum: NeutralAbilitiesEntry
+  ogre_seal_flop: NeutralAbilitiesEntry
+  ogre_seal_pup_disapproval_aura: NeutralAbilitiesEntry
   big_thunder_lizard_wardrums_aura: NeutralAbilitiesEntry
   gnoll_assassin_envenomed_weapon: NeutralAbilitiesEntry
   ghost_frost_attack: NeutralAbilitiesEntry
   dark_troll_warlord_ensnare: NeutralAbilitiesEntry
   dark_troll_warlord_raise_dead: NeutralAbilitiesEntry
   satyr_trickster_purge: NeutralAbilitiesEntry
-  berserker_troll_break: NeutralAbilitiesEntry
   forest_troll_high_priest_heal: NeutralAbilitiesEntry
   forest_troll_high_priest_heal_amp_aura: NeutralAbilitiesEntry
   harpy_scout_take_off: NeutralAbilitiesEntry
@@ -14750,6 +14910,8 @@ export declare const neutral_abilities: {
   hill_troll_rally: NeutralAbilitiesEntry
   beastmaster_hawk_dive: NeutralAbilitiesEntry
   beastmaster_boar_poison: NeutralAbilitiesEntry
+  lycan_summon_wolves_hightail: NeutralAbilitiesEntry
+  lycan_summon_wolves_invisibility: NeutralAbilitiesEntry
   lycan_summon_wolves_critical_strike: NeutralAbilitiesEntry
   lycan_summon_wolves_hamstring: NeutralAbilitiesEntry
   generic_hidden: NeutralAbilitiesEntry
@@ -14763,7 +14925,7 @@ export declare const neutral_abilities: {
   frogmen_water_bubble_small: NeutralAbilitiesEntry
   frogmen_water_bubble_medium: NeutralAbilitiesEntry
   frogmen_water_bubble_large: NeutralAbilitiesEntry
-  chen_martyrdom: NeutralAbilitiesEntry
+  neutral_gold_upgrade_ability: NeutralAbilitiesEntry
 }
 
 export type OrderTypesEntry = string
@@ -14946,6 +15108,8 @@ export declare const patchnotes: {
   "7_41d": PatchnotesEntry
   "7_41e": PatchnotesEntry
   "7_41f": PatchnotesEntry
+  "7_42": PatchnotesEntry
+  "7_42a": PatchnotesEntry
 }
 
 export type PermanentBuffsEntry = string
